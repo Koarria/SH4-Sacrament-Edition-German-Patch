@@ -1,0 +1,38 @@
+name: Publish approved v0.265.0 beta within private repository
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-v0.265.0.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.event.repository.private && github.repository == 'Koarria/SH4-Sacrament-Edition-German-Patch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Verify the exact previously built release and publish only that beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          release="$(gh api "repos/$GITHUB_REPOSITORY/releases/493362089")"
+          printf '%s' "$release" | jq -e '
+            .tag_name == "v0.265.0" and
+            .target_commitish == "0a7aef1ee1f97ce1ea98593f41a1672457452056" and
+            .draft == true and .prerelease == true and
+            (.assets | length) == 2 and
+            any(.assets[]; .name == "SH4_Deutsch_Installer_0.265.0.exe" and .size == 125952 and .digest == "sha256:91d85de53722794b0d5dfbc935a184f1f431d643fcc9ef299b2d38457ec0fa03") and
+            any(.assets[]; .name == "SHA256SUMS.txt" and .size == 100 and .digest == "sha256:dced566d64d0a8d163e1b681b4053ff8072c1d5d98e09e7825e833d71ec2b2e5")
+          ' >/dev/null
+          gh release edit v0.265.0 --repo "$GITHUB_REPOSITORY" \
+            --draft=false --prerelease --latest=false \
+            --notes-file releases/v0.265.0/RELEASE_NOTES.md
+          gh release view v0.265.0 --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,tagName,url
