@@ -1,0 +1,107 @@
+name: Build Windows beta (private)
+
+on:
+  workflow_dispatch:
+    inputs:
+      create_draft:
+        description: Create an unpublished GitHub beta release draft after a verified build
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sh4-beta-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends gcc binutils python3 libssl-dev libc6-dev ca-certificates git
+          gcc --version | head -1
+          ld --version | head -1
+          python3 --version
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Materialize patch recipe without logging its contents
+        env:
+          SH4_RECIPE_XZ_B64: ${{ secrets.SH4_RECIPE_XZ_B64 }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, lzma, os, pathlib
+          value = os.environ.pop('SH4_RECIPE_XZ_B64', '')
+          if not value:
+              raise SystemExit('Missing repository secret SH4_RECIPE_XZ_B64.')
+          raw = lzma.decompress(base64.b64decode(value, validate=True), memlimit=128*1024*1024)
+          if hashlib.sha256(raw).hexdigest() != '2603f6037c707804264666136854d3bc78f9b11db0689e522952e862ac38f53c':
+              raise SystemExit('Wrong recipe identity; refusing to build.')
+          path = pathlib.Path('installer/recipe.json')
+          path.write_bytes(raw)
+          path.chmod(0o600)
+          PY
+      - name: Build, test and verify known release identity
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          bash installer/build.sh "$PWD/dist/SH4_Deutsch_Installer_0.265.0.exe"
+          gcc -O2 installer/test_commands.c -lcrypto -o /tmp/sh4-test-commands
+          /tmp/sh4-test-commands
+          cp releases/v0.265.0/SHA256SUMS.txt dist/SHA256SUMS.txt
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          objdump -p dist/SH4_Deutsch_Installer_0.265.0.exe | grep -E 'Subsystem|DLL Name|Magic'
+          rm -f installer/recipe.json installer/recipe.inc
+      - name: Upload verified beta assets
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: SH4-Deutsch-0.265.0
+          path: |
+            dist/SH4_Deutsch_Installer_0.265.0.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    if: inputs.create_draft && github.event.repository.private && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: SH4-Deutsch-0.265.0
+          path: dist
+      - name: Create unpublished prerelease (never publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cmp dist/SHA256SUMS.txt releases/v0.265.0/SHA256SUMS.txt
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          if gh release view v0.265.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to change it."
+            exit 1
+          fi
+          gh release create v0.265.0 \
+            dist/SH4_Deutsch_Installer_0.265.0.exe dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --draft --prerelease --latest=false \
+            --title "Deutscher Sprachpatch 0.265.0 – Beta" \
+            --notes-file releases/v0.265.0/RELEASE_NOTES.md
+          gh release view v0.265.0 --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,tagName,assets,url
