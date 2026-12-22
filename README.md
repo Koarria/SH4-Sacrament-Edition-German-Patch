@@ -4,7 +4,7 @@ Inoffizieller deutscher Sprachpatch für die PC-Mod **Sacrament Edition** von Si
 
 Der Patch lokalisiert spielrelevante neue Texte der Mod und verbessert ausgewählte bestehende deutsche Texte. Er setzt eine separat installierte, kompatible Version des Spiels und der Mod voraus.
 
-**Status:** Testversion (0.265.0). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
+**Status:** Testversion (0.265.0). Windows-Praxistest durch Projektinhaber bestätigt (Installation, Spielstart, Laden und Wiederherstellung). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
 
 ## Voraussetzungen
 

@@ -45,7 +45,7 @@ Bei einer Sicherheitswarnung nicht pauschal Schutzmaßnahmen deaktivieren; Quell
 
 ### Teststatus
 
-44/44 Ziel-Dateien offline bytegenau reproduziert; manipulierte Quellen abgewiesen; Installation, Rollback nach simulierten Schreibfehlern und Wiederherstellung einschließlich älterer Sicherungen offline geprüft. Der Installer wurde reproduzierbar gebaut. Der reale Windows-Installationstest für diese Version und ein vollständiger Ingame-Durchlauf sind noch ausstehend.
+44/44 Ziel-Dateien offline bytegenau reproduziert; manipulierte Quellen abgewiesen; Installation, Rollback nach simulierten Schreibfehlern und Wiederherstellung einschließlich älterer Sicherungen offline geprüft. Der Installer wurde reproduzierbar gebaut. Der GitHub-Actions-Build war erfolgreich und erzeugte die EXE mit exakt der angegebenen SHA-256-Prüfsumme. Der Projektinhaber bestätigte den Windows-Praxistest (Installation, Spielstart, Laden und Wiederherstellung) am 22.12.2026. Ein vollständiger Ingame-Durchlauf steht noch aus.
 
 ### Rückmeldungen
 

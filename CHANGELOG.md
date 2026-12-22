@@ -6,8 +6,8 @@
 - Keine vollständigen Mod-Textdateien im Installer; unveränderte Daten werden aus der lokal geprüften Quelle übernommen.
 - EXE 28,28 % kleiner (125.952 statt 175.616 Bytes).
 - SHA-256-Prüfung, GUI und Sicherungskompatibilität mit 0.264.0 bleiben erhalten.
-- Offline-Regressionsprüfungen einschließlich beschädigter Quellen/Sicherungen, simulierter Schreibfehler und Wiederherstellung bestanden. Realer Windows- und Ingame-Test noch ausstehend.
-- Noch kein öffentlicher Release.
+- Offline-Regressionsprüfungen einschließlich beschädigter Quellen/Sicherungen, simulierter Schreibfehler und Wiederherstellung bestanden. Windows-Praxistest durch Projektinhaber bestätigt: Installation, Spielstart, Laden und Wiederherstellung. Ein vollständiger Ingame-Durchlauf steht aus.
+- GitHub Actions hat den Installer byteidentisch gebaut; erstes Beta-Release mit geprüfter Prüfsumme vorbereitet.
 
 ## 0.264.0 – Testkandidat
 

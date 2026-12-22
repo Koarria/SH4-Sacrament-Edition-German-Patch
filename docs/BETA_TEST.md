@@ -15,7 +15,7 @@
 - [ ] EXE und SHA256SUMS.txt im Release-Entwurf auf Dateinamen und Hash prüfen.
 - [ ] Release als Pre-release kennzeichnen; erst freigeben, wenn die vorstehenden Punkte erfüllt sind.
 
-Offlinetests der Version 0.265.0 bestanden; kein öffentlich freigegebener Release. Tester müssen nicht das Spiel vollständig nach englischen Resttexten durchsuchen. Zufällige Funde im normalen Spielverlauf sind willkommen.
+Offlinetests und GitHub-Actions-Build der Version 0.265.0 bestanden. Der Projektinhaber bestätigte am 22.12.2026 Installation, Spielstart, Laden und Wiederherstellung unter Windows. Weitere nicht ausdrücklich bestätigte Checklistenpunkte bleiben offen. Tester müssen nicht das Spiel vollständig nach englischen Resttexten durchsuchen. Zufällige Funde im normalen Spielverlauf sind willkommen.
 
 ## Bei einem Fehler
 
