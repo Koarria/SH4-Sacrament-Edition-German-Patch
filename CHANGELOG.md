@@ -1,5 +1,14 @@
 # Änderungen
 
+## 0.265.0 – Testkandidat (Installer-Optimierung)
+
+- Alle 44 gepatchten Dateien bleiben byteidentisch zu 0.264.0; keine Änderung der Übersetzung oder Spielmechanik.
+- Keine vollständigen Mod-Textdateien im Installer; unveränderte Daten werden aus der lokal geprüften Quelle übernommen.
+- EXE 28,28 % kleiner (125.952 statt 175.616 Bytes).
+- SHA-256-Prüfung, GUI und Sicherungskompatibilität mit 0.264.0 bleiben erhalten.
+- Offline-Regressionsprüfungen einschließlich beschädigter Quellen/Sicherungen, simulierter Schreibfehler und Wiederherstellung bestanden. Realer Windows- und Ingame-Test noch ausstehend.
+- Noch kein öffentlicher Release.
+
 ## 0.264.0 – Testkandidat
 
 - Enthält die Mod-Übersetzung aus 0.262.0.
