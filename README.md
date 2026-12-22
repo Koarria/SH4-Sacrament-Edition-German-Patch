@@ -4,7 +4,7 @@ Inoffizieller deutscher Sprachpatch für die PC-Mod **Sacrament Edition** von Si
 
 Der Patch lokalisiert spielrelevante neue Texte der Mod und verbessert ausgewählte bestehende deutsche Texte. Er setzt eine separat installierte, kompatible Version des Spiels und der Mod voraus.
 
-**Status:** Testversion (0.264.0). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
+**Status:** Testversion (0.265.0). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
 
 ## Voraussetzungen
 
@@ -16,6 +16,8 @@ Der Patch lokalisiert spielrelevante neue Texte der Mod und verbessert ausgewäh
 Andere Veröffentlichungen, Mod-Updates und die Classic-Variante werden nicht als kompatibel vorausgesetzt. Die integrierte Dateiprüfung prüft die exakte Kompatibilität, nicht nur den Versionsnamen.
 
 ## Installation
+
+Wer 0.264.0 bereits erfolgreich installiert hat, benötigt kein erneutes Spiel-Update. 0.265.0 optimiert nur den Installer; alle 44 Zieldateien bleiben byteidentisch.
 
 1. Spiel und Mod-Launcher schließen.
 2. Falls bereits ein älterer deutscher Sprachpatch installiert ist, diesen mit seinem eigenen Installer und seiner passenden Sicherung zurücknehmen.
@@ -33,7 +35,7 @@ Die EXE ist unsigniert. Sicherheitswarnungen sind möglich; bei einem Fund nicht
 
 Die automatische Sicherung befindet sich neben dem Hauptspielordner, z. B. unter `Silent Hill 4_Deutsch_Backup_0264`. Eventuell hat der Ordner einen zusätzlichen numerischen Suffix.
 
-Im Installer den Spielordner und gegebenenfalls die passende Sicherung wählen und **Wiederherstellen** anklicken. Die Sicherung nicht löschen. Bei einer fehlgeschlagenen Rücknahme das Spiel vorerst nicht starten. Sicherungen älterer Installertypen sind nicht austauschbar.
+Im Installer den Spielordner und gegebenenfalls die passende Sicherung wählen und **Wiederherstellen** anklicken. Die Sicherung nicht löschen. Bei einer fehlgeschlagenen Rücknahme das Spiel vorerst nicht starten. Die Sicherungen von 0.264.0 und 0.265.0 sind kompatibel (Suffix und Manifestkennung bleiben bewusst 0264). Andere Sicherungstypen sind nicht austauschbar.
 
 ## Fehler melden
 
