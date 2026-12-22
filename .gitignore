@@ -1,0 +1,9 @@
+*.exe
+*.dll
+*.bin
+*.zip
+*.7z
+*.log
+recipe.json
+recipe.inc
+*_Deutsch_Backup_*/
