@@ -4,12 +4,12 @@ Inoffizieller deutscher Sprachpatch für die PC-Mod **Sacrament Edition** von Si
 
 Der Patch lokalisiert spielrelevante neue Texte der Mod und verbessert ausgewählte bestehende deutsche Texte. Er setzt eine separat installierte, kompatible Version des Spiels und der Mod voraus.
 
-**Status:** Testversion (0.265.0). Windows-Praxistest durch Projektinhaber bestätigt (Installation, Spielstart, Laden und Wiederherstellung). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
+**Status:** Beta-Sprachpatch. Version 0.267.0 für Sacrament Edition 1.0.4 wurde unter Windows getestet; GitHub-Build vorbereitet. Verfügbare Downloads siehe Releases. Windows-Praxistest durch Projektinhaber bestätigt (Installation, Spielstart, Laden und Wiederherstellung). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
 
 ## Voraussetzungen
 
 - Silent Hill 4: The Room (GOG, Windows)
-- Sacrament Edition in der zum Patch passenden Dateiversion
+- Sacrament Edition in der zum Patch passenden Dateiversion (0.267.0 benötigt 1.0.4)
 - Windows 10 oder 11, 64 Bit
 - Unveränderte Mod-Dateien im Hauptspielordner (keine bereits installierte deutsche Testversion)
 
@@ -17,10 +17,10 @@ Andere Veröffentlichungen, Mod-Updates und die Classic-Variante werden nicht al
 
 ## Installation
 
-Wer 0.264.0 bereits erfolgreich installiert hat, benötigt kein erneutes Spiel-Update. 0.265.0 optimiert nur den Installer; alle 44 Zieldateien bleiben byteidentisch.
+Für 0.267.0 ist eine saubere Mod-Installation 1.0.4 erforderlich. Falls der Mod bereits aktualisiert wurde, keinesfalls ein älteres Backup darüber zurückspielen. Bei gemischtem Stand zuerst die saubere 1.0.4 wiederherstellen.
 
 1. Spiel und Mod-Launcher schließen.
-2. Falls bereits ein älterer deutscher Sprachpatch installiert ist, diesen mit seinem eigenen Installer und seiner passenden Sicherung zurücknehmen.
+2. Falls bereits ein älterer deutscher Sprachpatch installiert ist, diesen vor dem Mod-Update mit seinem eigenen Installer und seiner passenden Sicherung zurücknehmen.
 3. Sobald ein freigegebener Download unter [Releases](../../releases) verfügbar ist, den Windows-Installer herunterladen.
 4. Installer starten und über **Ordner auswählen…** den Hauptspielordner (mit `d3d8.dll` und dem Ordner `SH4Lab_Items`) auswählen.
 5. **Dateien prüfen** anklicken. Nur bei erfolgreicher Prüfung aller 44 Dateien fortfahren.
@@ -33,9 +33,9 @@ Die EXE ist unsigniert. Sicherheitswarnungen sind möglich; bei einem Fund nicht
 
 ## Rücknahme
 
-Die automatische Sicherung befindet sich neben dem Hauptspielordner, z. B. unter `Silent Hill 4_Deutsch_Backup_0264`. Eventuell hat der Ordner einen zusätzlichen numerischen Suffix.
+Die automatische Sicherung befindet sich neben dem Hauptspielordner, z. B. unter `Silent Hill 4_Deutsch_Backup_0267`. Eventuell hat der Ordner einen zusätzlichen numerischen Suffix.
 
-Im Installer den Spielordner und gegebenenfalls die passende Sicherung wählen und **Wiederherstellen** anklicken. Die Sicherung nicht löschen. Bei einer fehlgeschlagenen Rücknahme das Spiel vorerst nicht starten. Die Sicherungen von 0.264.0 und 0.265.0 sind kompatibel (Suffix und Manifestkennung bleiben bewusst 0264). Andere Sicherungstypen sind nicht austauschbar.
+Im Installer den Spielordner und gegebenenfalls die passende Sicherung wählen und **Wiederherstellen** anklicken. Die Sicherung nicht löschen. Bei einer fehlgeschlagenen Rücknahme das Spiel vorerst nicht starten. 0.267.0 verwendet eine eigene Sicherung (0267). Sicherungen anderer Mod-/Patch-Versionen sind nicht austauschbar.
 
 ## Fehler melden
 

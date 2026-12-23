@@ -1,0 +1,75 @@
+name: Build 0.267.0 beta (Sacrament 1.0.4)
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish verified beta after build'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'Koarria/SH4-Sacrament-Edition-German-Patch'
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 10
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends gcc binutils python3 libssl-dev libc6-dev ca-certificates git
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare versioned recipe and source
+        env:
+          SH4_RECIPE: ${{ secrets.SH4_RECIPE_0267_XZ_B64 }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, lzma, os, pathlib
+          raw = lzma.decompress(base64.b64decode(os.environ['SH4_RECIPE'], validate=True), memlimit=128*1024*1024)
+          assert hashlib.sha256(raw).hexdigest() == '8c0ba7e58550a3aa17150ce69e4bd3a3c986dfd8f9d32d4b3e05f07be2a27984'
+          pathlib.Path('installer/recipe.json').write_bytes(raw)
+          for name in ('native.c','gui.h'):
+              p = pathlib.Path('installer') / name
+              p.write_text(p.read_text().replace('0.265.0','0.267.0').replace('0264','0267'))
+          p = pathlib.Path('installer/build.sh')
+          p.write_text(p.read_text().replace('0.265.0','0.267.0'))
+          p = pathlib.Path('installer/generate_recipe.py')
+          p.write_text(p.read_text().replace('2603f6037c707804264666136854d3bc78f9b11db0689e522952e862ac38f53c','8c0ba7e58550a3aa17150ce69e4bd3a3c986dfd8f9d32d4b3e05f07be2a27984').replace('ccd5962af35ba7171c6e9a13cf99741be32d6fd170ad76bd1b0f73c9bd854993','c6d0d40b7b2bf4ecef31e0d599f47e030b0e09d44cbf39aa8b634fb45cf9314f').replace('# Keep backup compatibility with version 0.264.0: identical source and target identities.','# Distinct backup identity for 0.267.0 / Sacrament 1.0.4.'))
+          PY
+      - name: Build and verify exact tested EXE
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          bash installer/build.sh "$PWD/dist/SH4_Deutsch_Installer_0.267.0.exe"
+          gcc -O2 installer/test_commands.c -lcrypto -o /tmp/sh4-test-commands
+          /tmp/sh4-test-commands
+          printf '%s  %s\n' bc02c8088d6ee9f6ad5f5a79152aea04fda6d6563999958e6f637b961380c091 SH4_Deutsch_Installer_0.267.0.exe > dist/SHA256SUMS.txt
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          rm -f installer/recipe.json installer/recipe.inc
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: SH4-Deutsch-0.267.0
+          path: dist/
+          if-no-files-found: error
+  publish:
+    if: inputs.publish == true
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: SH4-Deutsch-0.267.0
+          path: dist
+      - name: Publish approved beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo 'bc02c8088d6ee9f6ad5f5a79152aea04fda6d6563999958e6f637b961380c091  dist/SH4_Deutsch_Installer_0.267.0.exe' | sha256sum -c -
+          gh release create v0.267.0 dist/SH4_Deutsch_Installer_0.267.0.exe dist/SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title 'Deutscher Sprachpatch 0.267.0 – Sacrament Edition 1.0.4' --notes-file releases/v0.267.0/RELEASE_NOTES.md

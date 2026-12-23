@@ -1,5 +1,15 @@
 # Änderungen
 
+## 0.267.0 – Beta-Kandidat für Sacrament Edition 1.0.4
+
+- Bestehende Übersetzung auf das Mod-Update 1.0.4 portiert; neue spielrelevante Textpfade statisch geprüft.
+- 44 Dateiziele mit SHA-256-Prüfung; eigener Sicherungssuffix 0267.
+- Windows-Praxistest (Installation, Start, Laden, Wiederherstellung) am 23.12.2026 durch Projektinhaber bestätigt. Vollständiger Ingame-Durchlauf steht aus.
+
+## 0.266.0 – Beta-Hotfix
+
+- Sechs englische Resttexte korrigiert, siehe Release-Notizen.
+
 ## 0.265.0 – Testkandidat (Installer-Optimierung)
 
 - Alle 44 gepatchten Dateien bleiben byteidentisch zu 0.264.0; keine Änderung der Übersetzung oder Spielmechanik.

@@ -1,5 +1,15 @@
 # GitHub Actions – Windows-Installer bauen
 
+## 0.267.0 (Sacrament Edition 1.0.4)
+
+Der versionierte Workflow [Build 0.267.0 beta](/Koarria/SH4-Sacrament-Edition-German-Patch/actions/workflows/build-v0267.yml) benötigt das Repository-Secret `SH4_RECIPE_0267_XZ_B64`. Den vollständigen Inhalt der separat bereitgestellten privaten Datei `SH4_RECIPE_XZ_B64_0.267.0.txt` hinterlegen (Settings → Secrets and variables → Actions → New repository secret). Die Rezeptur gehört nicht in Git, öffentliche Issues oder Logs. Die früheren Secrets und Workflows bleiben unberührt.
+
+Actions → Build 0.267.0 beta (Sacrament 1.0.4) → Run workflow → main. Standardmäßig wird nur gebaut, getestet und das Artefakt bereitgestellt. Mit der Option Publish verified beta after build wird anschließend der Pre-release erstellt, wenn alle Prüfungen erfolgreich waren.
+
+Die EXE muss byteidentisch mit dem unter Windows getesteten Kandidaten sein. SHA-256: `bc02c8088d6ee9f6ad5f5a79152aea04fda6d6563999958e6f637b961380c091`. Bei Abweichung bricht der Workflow vor dem Upload ab. Der private Spielbestand wird nicht auf GitHub übertragen.
+
+## Historische Build-Anleitung (0.265.0)
+
 Der Build ist für das **private** Repository und ausschließlich für manuell gestartete Runs auf main konfiguriert. Kein automatischer öffentlicher Release. Die Original-Spieldateien und die Patch-Rezeptur werden nicht in Git eingecheckt.
 
 ## Einmalige Einrichtung
