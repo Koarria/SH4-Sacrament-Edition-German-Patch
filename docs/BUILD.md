@@ -1,5 +1,10 @@
 # GitHub Actions – Windows-Installer bauen
 
+## 0.268.0 (Sacrament Edition 1.0.5)
+
+Secret `SH4_RECIPE_0268_XZ_B64` mit privater Rezeptur hinterlegen. Workflow `build-v0268.yml` manuell starten. Optional `publish` aktivieren. SHA-256 wird gegen die getestete EXE geprüft.
+
+
 ## 0.267.0 (Sacrament Edition 1.0.4)
 
 Der versionierte Workflow [Build 0.267.0 beta](/Koarria/SH4-Sacrament-Edition-German-Patch/actions/workflows/build-v0267.yml) benötigt das Repository-Secret `SH4_RECIPE_0267_XZ_B64`. Den vollständigen Inhalt der separat bereitgestellten privaten Datei `SH4_RECIPE_XZ_B64_0.267.0.txt` hinterlegen (Settings → Secrets and variables → Actions → New repository secret). Die Rezeptur gehört nicht in Git, öffentliche Issues oder Logs. Die früheren Secrets und Workflows bleiben unberührt.

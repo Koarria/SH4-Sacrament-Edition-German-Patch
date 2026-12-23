@@ -4,12 +4,12 @@ Inoffizieller deutscher Sprachpatch für die PC-Mod **Sacrament Edition** von Si
 
 Der Patch lokalisiert spielrelevante neue Texte der Mod und verbessert ausgewählte bestehende deutsche Texte. Er setzt eine separat installierte, kompatible Version des Spiels und der Mod voraus.
 
-**Status:** Beta-Sprachpatch. Version 0.267.0 für Sacrament Edition 1.0.4 wurde unter Windows getestet; GitHub-Build vorbereitet. Verfügbare Downloads siehe Releases. Windows-Praxistest durch Projektinhaber bestätigt (Installation, Spielstart, Laden und Wiederherstellung). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
+**Status:** Beta-Sprachpatch. Version 0.268.0 für Sacrament Edition 1.0.5 wurde unter Windows getestet; GitHub-Build vorbereitet. Verfügbare Downloads siehe Releases. Windows-Praxistest durch Projektinhaber bestätigt (Installation, Spielstart, Laden und Wiederherstellung). Nicht vollständig im Spiel getestet. Einzelne englische Resttexte oder Layoutprobleme können noch vorkommen.
 
 ## Voraussetzungen
 
 - Silent Hill 4: The Room (GOG, Windows)
-- Sacrament Edition in der zum Patch passenden Dateiversion (0.267.0 benötigt 1.0.4)
+- Sacrament Edition in der zum Patch passenden Dateiversion (0.268.0 benötigt 1.0.5)
 - Windows 10 oder 11, 64 Bit
 - Unveränderte Mod-Dateien im Hauptspielordner (keine bereits installierte deutsche Testversion)
 
@@ -17,7 +17,7 @@ Andere Veröffentlichungen, Mod-Updates und die Classic-Variante werden nicht al
 
 ## Installation
 
-Für 0.267.0 ist eine saubere Mod-Installation 1.0.4 erforderlich. Falls der Mod bereits aktualisiert wurde, keinesfalls ein älteres Backup darüber zurückspielen. Bei gemischtem Stand zuerst die saubere 1.0.4 wiederherstellen.
+Für 0.268.0 ist eine saubere Mod-Installation 1.0.5 erforderlich. Falls der Mod bereits aktualisiert wurde, keinesfalls ein älteres Backup darüber zurückspielen. Bei gemischtem Stand zuerst die saubere 1.0.5 wiederherstellen.
 
 1. Spiel und Mod-Launcher schließen.
 2. Falls bereits ein älterer deutscher Sprachpatch installiert ist, diesen vor dem Mod-Update mit seinem eigenen Installer und seiner passenden Sicherung zurücknehmen.
@@ -33,9 +33,9 @@ Die EXE ist unsigniert. Sicherheitswarnungen sind möglich; bei einem Fund nicht
 
 ## Rücknahme
 
-Die automatische Sicherung befindet sich neben dem Hauptspielordner, z. B. unter `Silent Hill 4_Deutsch_Backup_0267`. Eventuell hat der Ordner einen zusätzlichen numerischen Suffix.
+Die automatische Sicherung befindet sich neben dem Hauptspielordner, z. B. unter `Silent Hill 4_Deutsch_Backup_0268`. Eventuell hat der Ordner einen zusätzlichen numerischen Suffix.
 
-Im Installer den Spielordner und gegebenenfalls die passende Sicherung wählen und **Wiederherstellen** anklicken. Die Sicherung nicht löschen. Bei einer fehlgeschlagenen Rücknahme das Spiel vorerst nicht starten. 0.267.0 verwendet eine eigene Sicherung (0267). Sicherungen anderer Mod-/Patch-Versionen sind nicht austauschbar.
+Im Installer den Spielordner und gegebenenfalls die passende Sicherung wählen und **Wiederherstellen** anklicken. Die Sicherung nicht löschen. Bei einer fehlgeschlagenen Rücknahme das Spiel vorerst nicht starten. 0.268.0 verwendet eine eigene Sicherung (0268). Sicherungen anderer Mod-/Patch-Versionen sind nicht austauschbar.
 
 ## Fehler melden
 
